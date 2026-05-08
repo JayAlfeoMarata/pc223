@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@ViewBag.Title - Student Portal</title>
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Dark Sidebar - Student Edition */
+        .app-sidebar {
+            width: 260px;
+            background-color: #1a365d;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            background-color: #0f2942;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-user {
+            padding: 1.5rem;
+            border-bottom: 1px solid #2a4a7f;
+        }
+
+            .sidebar-user .user-name {
+                color: #ffffff;
+                font-weight: 500;
+                font-size: 0.95rem;
+                margin-bottom: 0.2rem;
+            }
+
+            .sidebar-user .user-role {
+                color: #90cdf4;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+        .app-sidebar .menu {
+            padding: 1.5rem 1rem;
+            flex-grow: 1;
+        }
+
+        .app-sidebar .menu-label {
+            color: #63b3ed;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .app-sidebar .menu-list a {
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 0.75em 1em;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+            .app-sidebar .menu-list a:hover {
+                background-color: #2a4a7f;
+                color: #ffffff;
+            }
+
+            .app-sidebar .menu-list a.is-active {
+                background-color: #3182ce;
+                color: #ffffff;
+            }
+
+        /* Main Content */
+        .app-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .top-navbar {
+            height: 70px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #ebedf2;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            flex-shrink: 0;
+        }
+
+            .top-navbar .page-title {
+                margin: 0;
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #181c32;
+            }
+
+        .content-area {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        .box {
+            border-radius: 8px;
+            box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.05);
+            border: 0;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">Student Portal</div>
+            <div class="sidebar-user">
+                <div class="user-name">@Session["FullName"]</div>
+                <div class="user-role">Student Account</div>
+            </div>
+
+            <div class="menu">
+                <p class="menu-label">My Account</p>
+                <ul class="menu-list">
+                    <li><a href="/Student/Dashboard" class="@(ViewBag.Title == "My Dashboard" ? "is-active" : "")">Dashboard</a></li>
+                    <li><a href="/Student/MyLedger" class="@(ViewBag.Title == "My Ledger" ? "is-active" : "")">My Ledger</a></li>
+                </ul>
+
+                <p class="menu-label">System</p>
+</aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main">
+            <header class="top-navbar">
+                <h1 class="page-title">@ViewBag.Title</h1>
+            </header>
+            <div class="content-area">
+                @RenderBody()
+            </div>
+        </main>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

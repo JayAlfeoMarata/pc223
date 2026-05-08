@@ -1,0 +1,78 @@
+﻿@{
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="columns is-multiline">
+
+    <!-- Left Column: Profile -->
+    <div class="column is-4">
+        <div class="box has-background-info-light" style="border: 1px solid #b5d5f6;">
+            <p class="is-size-7 has-text-weight-bold has-text-info-dark mb-4">ACADEMIC PROFILE</p>
+            <div class="mb-3">
+                <p class="is-size-7 has-text-grey mb-0">Student ID</p>
+                <p class="has-text-weight-bold is-size-5" id="lblStudentId">---</p>
+            </div>
+            <div class="mb-3">
+                <p class="is-size-7 has-text-grey mb-0">Course & Year</p>
+                <p class="has-text-weight-bold is-size-5"><span id="lblCourse">---</span> - Year <span id="lblYear">0</span></p>
+            </div>
+            <div class="mb-3">
+                <p class="is-size-7 has-text-grey mb-0">School Year</p>
+                <p class="has-text-weight-bold is-size-5" id="lblSy">---</p>
+            </div>
+            <div>
+                <p class="is-size-7 has-text-grey mb-0">Enrolled Units</p>
+                <p class="has-text-weight-bold is-size-5" id="lblUnits">0</p>
+            </div>
+        </div>
+
+        <div class="box mt-4" id="financialCard">
+            <p class="is-size-7 has-text-weight-bold has-text-grey mb-4">FINANCIAL STATUS</p>
+
+            <div id="unassessedMsg" class="is-hidden has-text-danger is-italic is-size-6">
+                You have not been assessed for this school year yet.
+            </div>
+
+            <div id="financialDetails" class="is-hidden">
+                <div class="level is-mobile mb-2">
+                    <div class="level-left">Total Assessed</div>
+                    <div class="level-right has-text-weight-bold" id="lblNet">0.00</div>
+                </div>
+                <div class="level is-mobile mb-4">
+                    <div class="level-left">Total Paid</div>
+                    <div class="level-right has-text-weight-bold has-text-success" id="lblPaid">0.00</div>
+                </div>
+                <hr class="my-2">
+                <div class="level is-mobile">
+                    <div class="level-left"><strong class="has-text-danger-dark">BALANCE</strong></div>
+                    <div class="level-right"><strong class="is-size-3 has-text-danger-dark" id="lblBalance">0.00</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Payment History -->
+    <div class="column is-8">
+        <div class="box h-100">
+            <p class="is-size-6 has-text-weight-bold mb-4" style="color: #181c32;">My Payment History</p>
+            <table class="table is-fullwidth is-striped is-hoverable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Receipt #</th>
+                        <th>Term</th>
+                        <th class="has-text-right">Amount Paid</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTableBody">
+                    <tr><td colspan="4" class="has-text-centered has-text-grey">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/studentDashboard.js"></script>
+}

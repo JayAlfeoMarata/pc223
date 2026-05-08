@@ -1,0 +1,94 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Payments";
+}
+
+<div class="box mb-5">
+    <div class="level">
+        <div class="level-left">
+            <div class="field has-addons">
+                <div class="control">
+                    <span class="select">
+                        <select id="ddlStudent" style="min-width: 350px;">
+                            <option value="">-- Select Assessed Student --</option>
+                        </select>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="uiAlert" class="notification is-danger is-light is-hidden p-3 is-size-7 mb-0 mt-3"></div>
+    <div id="uiSuccess" class="notification is-success is-light is-hidden p-3 is-size-7 mb-0 mt-3"></div>
+</div>
+
+<!-- Payment Engine UI (Hidden until student selected) -->
+<div class="columns is-hidden" id="paymentPanel">
+
+    <!-- Left Column: Financial Status Card -->
+    <div class="column is-5">
+        <div class="box has-background-info-light" style="height: 100%; border: 1px solid #b5d5f6;">
+            <p class="has-text-weight-bold mb-4 has-text-info-dark">ACCOUNT SUMMARY</p>
+
+            <div class="level is-mobile mb-3">
+                <div class="level-left has-text-grey">Total Assessed</div>
+                <div class="level-right has-text-weight-bold" id="lblAssessed">0.00</div>
+            </div>
+            <div class="level is-mobile mb-3">
+                <div class="level-left has-text-grey">Total Paid</div>
+                <div class="level-right has-text-weight-bold has-text-success" id="lblPaid">0.00</div>
+            </div>
+
+            <hr style="background-color: #b5d5f6;">
+
+            <div class="level is-mobile">
+                <div class="level-left"><strong class="is-size-5 has-text-danger-dark">OUTSTANDING</strong></div>
+                <div class="level-right"><strong class="is-size-3 has-text-danger-dark" id="lblBalance">0.00</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Payment Form -->
+    <div class="column is-7">
+        <div class="box" style="height: 100%;">
+            <p class="has-text-weight-bold mb-4" style="color: #181c32; border-bottom: 1px solid #eee; padding-bottom: 10px;">PROCESS PAYMENT</p>
+
+            <div class="columns is-multiline">
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Payment Term</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="ddlTerm">
+                                    <option value="Downpayment">Downpayment</option>
+                                    <option value="Prelim">Prelim</option>
+                                    <option value="Midterm">Midterm</option>
+                                    <option value="Semi-Final">Semi-Final</option>
+                                    <option value="Final">Final</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Amount to Pay</label>
+                        <div class="control">
+                            <input class="input is-medium has-text-right has-text-weight-bold" type="number" step="0.01" min="1" id="txtAmount" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 has-text-right">
+                <button class="button is-success has-text-weight-bold is-medium" id="btnSavePayment">
+                    Post Payment Record
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/payments.js"></script>
+}

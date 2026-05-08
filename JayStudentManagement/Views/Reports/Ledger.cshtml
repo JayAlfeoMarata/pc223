@@ -1,0 +1,104 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Student Ledger";
+}
+
+<div class="box mb-5">
+    <div class="level">
+        <div class="level-left">
+            <div class="field has-addons">
+                <div class="control">
+                    <span class="select">
+                        <select id="ddlStudent" style="min-width: 350px;">
+                            <option value="">-- Select Assessed Student --</option>
+                            <!-- Populated by AJAX -->
+                        </select>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="uiAlert" class="notification is-danger is-light is-hidden p-3 is-size-7 mb-0 mt-3"></div>
+</div>
+
+<!-- Digital Ledger Area -->
+<div class="box is-hidden" id="ledgerPanel" style="background-color: #fff; padding: 40px; border-radius: 8px;">
+
+    <div class="has-text-centered mb-6">
+        <h2 class="is-size-4 has-text-weight-bold" style="color: #181c32; margin-bottom: 0.25rem;">JAY STUDENT MANAGEMENT</h2>
+        <p class="is-size-6 has-text-grey" style="margin-top: 0;">Official Statement of Account</p>
+    </div>
+
+    <div class="columns mb-5" style="border-bottom: 2px solid #ebedf2; padding-bottom: 15px;">
+        <div class="column is-6">
+            <p class="mb-1"><strong class="has-text-grey">Student:</strong> <span id="lblStudentName" class="has-text-weight-bold" style="color: #181c32; font-size: 1.1rem;">---</span></p>
+            <p><strong class="has-text-grey">ID Number:</strong> <span id="lblStudentId" class="has-text-weight-semibold">---</span></p>
+        </div>
+        <div class="column is-6 has-text-right">
+            <p class="mb-1"><strong class="has-text-grey">School Year:</strong> <span id="lblSy" class="has-text-weight-semibold">---</span></p>
+            <p><strong class="has-text-grey">Date Assessed:</strong> <span id="lblDate" class="has-text-weight-semibold">---</span></p>
+        </div>
+    </div>
+
+    <!-- Assessment Summary -->
+    <p class="has-text-weight-bold mb-3" style="color: #6a6b83; letter-spacing: 1px; font-size: 0.85rem;">ASSESSMENT BREAKDOWN</p>
+    <table class="table is-fullwidth is-narrow mb-6" style="border: 1px solid #ebedf2;">
+        <tbody>
+            <tr>
+                <td class="pl-4 py-3">Gross Assessment</td>
+                <td class="has-text-right pr-4 py-3" id="lblGross">0.00</td>
+            </tr>
+            <tr class="has-text-danger">
+                <td class="pl-4 py-3">Less: Scholarship Deduction</td>
+                <td class="has-text-right pr-4 py-3">-<span id="lblSchDed">0.00</span></td>
+            </tr>
+            <tr class="has-text-danger" style="border-bottom: 2px solid #ebedf2;">
+                <td class="pl-4 py-3">Less: Other Discounts</td>
+                <td class="has-text-right pr-4 py-3">-<span id="lblDiscDed">0.00</span></td>
+            </tr>
+            <tr class="has-background-info-light">
+                <td class="pl-4 py-3"><strong class="has-text-info-dark">NET ASSESSED AMOUNT</strong></td>
+                <td class="has-text-right pr-4 py-3"><strong class="has-text-info-dark is-size-5" id="lblNet">0.00</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Payment History -->
+    <p class="has-text-weight-bold mb-3 mt-5" style="color: #6a6b83; letter-spacing: 1px; font-size: 0.85rem;">PAYMENT HISTORY</p>
+    <table class="table is-fullwidth is-bordered is-striped mb-6">
+        <thead>
+            <tr style="background-color: #f4f6f9;">
+                <th class="has-text-grey">Date</th>
+                <th class="has-text-grey">Receipt #</th>
+                <th class="has-text-grey">Term</th>
+                <th class="has-text-grey">Received By</th>
+                <th class="has-text-right has-text-grey">Amount Paid</th>
+            </tr>
+        </thead>
+        <tbody id="paymentTableBody">
+            <!-- Populated by AJAX -->
+        </tbody>
+    </table>
+
+    <!-- Final Balances -->
+    <div class="columns is-mobile is-vcentered" style="background-color: #f4f6f9; border-radius: 8px; padding: 1.5rem;">
+        <div class="column is-6">
+            <p class="is-size-7 has-text-grey"><em>Ledger generated securely by system.</em></p>
+        </div>
+        <div class="column is-6">
+            <div class="level is-mobile mb-2">
+                <div class="level-left"><strong>Total Payments:</strong></div>
+                <div class="level-right has-text-success"><strong id="lblTotalPaid" class="is-size-5">0.00</strong></div>
+            </div>
+            <div class="level is-mobile mt-3 pt-3" style="border-top: 2px solid #e2e5ec;">
+                <div class="level-left"><strong class="has-text-danger-dark">OUTSTANDING BALANCE:</strong></div>
+                <div class="level-right has-text-danger-dark"><strong class="is-size-3" id="lblBalance">0.00</strong></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/ledger.js"></script>
+}

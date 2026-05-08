@@ -1,0 +1,68 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Discounts";
+}
+
+<div class="box">
+    <div class="level is-mobile mb-5">
+        <div class="level-left">
+            <p class="subtitle is-5 has-text-weight-bold mb-0" style="color: #181c32;">Active Discounts</p>
+        </div>
+        <div class="level-right">
+            <button class="button is-info is-small has-text-weight-semibold" id="btnAddNew" style="border-radius: 6px;">
+                + Add Discount
+            </button>
+        </div>
+    </div>
+
+    <table class="table is-fullwidth is-hoverable">
+        <thead>
+            <tr>
+                <th>Discount Name</th>
+                <th style="width: 20%;">Discount (%)</th>
+                <th class="has-text-right" style="width: 15%;">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="dataTableBody">
+            <!-- Populated by AJAX -->
+        </tbody>
+    </table>
+</div>
+
+<div class="modal" id="dataModal">
+    <div class="modal-background" style="background-color: rgba(0,0,0,0.4);"></div>
+    <div class="modal-card" style="border-radius: 8px; overflow: hidden;">
+        <header class="modal-card-head" style="background-color: #ffffff; border-bottom: 1px solid #ebedf2;">
+            <p class="modal-card-title has-text-weight-bold is-size-5" id="modalTitle" style="color: #181c32;">Add Discount</p>
+            <button class="delete" aria-label="close" id="btnCloseModalX"></button>
+        </header>
+        <section class="modal-card-body">
+
+            <!-- Inline Alert -->
+            <div id="modalAlert" class="notification is-danger is-light is-hidden p-3 is-size-7"></div>
+
+            <input type="hidden" id="hdnId" value="0" />
+
+            <div class="field">
+                <label class="label is-small has-text-grey">Discount Name</label>
+                <div class="control">
+                    <input class="input" type="text" id="txtName" placeholder="e.g. Early Bird Discount">
+                </div>
+            </div>
+            <div class="field mt-4">
+                <label class="label is-small has-text-grey">Discount Percentage (%)</label>
+                <div class="control">
+                    <input class="input" type="number" step="0.01" id="txtPercent" placeholder="e.g. 10 or 25">
+                </div>
+            </div>
+        </section>
+        <footer class="modal-card-foot" style="background-color: #f9f9f9; border-top: 1px solid #ebedf2; justify-content: flex-end;">
+            <button class="button is-small" id="btnCloseModal">Cancel</button>
+            <button class="button is-info is-small has-text-weight-semibold" id="btnSave">Save Changes</button>
+        </footer>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/discounts.js"></script>
+}

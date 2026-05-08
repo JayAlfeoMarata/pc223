@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@ViewBag.Title - JayStudentManagement</title>
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        /* Premium Minimalist Admin Dashboard Custom CSS */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Dark Sleek Sidebar */
+        .app-sidebar {
+            width: 260px;
+            background-color: #1e1e2d;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            background-color: #1a1a27;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #2b2b3f;
+        }
+
+        .sidebar-user {
+            padding: 1.5rem;
+            border-bottom: 1px solid #2b2b3f;
+        }
+
+            .sidebar-user .user-name {
+                color: #ffffff;
+                font-weight: 500;
+                font-size: 0.95rem;
+                margin-bottom: 0.2rem;
+            }
+
+            .sidebar-user .user-role {
+                color: #a2a3b7;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+        /* Sidebar Menu Styling */
+        .app-sidebar .menu {
+            padding: 1.5rem 1rem;
+            flex-grow: 1;
+        }
+
+        .app-sidebar .menu-label {
+            color: #6a6b83;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .app-sidebar .menu-list a {
+            color: #a2a3b7;
+            border-radius: 6px;
+            padding: 0.75em 1em;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+            .app-sidebar .menu-list a:hover {
+                background-color: #2b2b3f;
+                color: #ffffff;
+            }
+
+            .app-sidebar .menu-list a.is-active {
+                background-color: #3699ff;
+                color: #ffffff;
+            }
+
+        /* Main Content Area */
+        .app-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .top-navbar {
+            height: 70px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #ebedf2;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            flex-shrink: 0;
+        }
+
+            .top-navbar .page-title {
+                margin: 0;
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #181c32;
+            }
+
+        .content-area {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        /* Premium Card/Box Overrides */
+        .box {
+            border-radius: 8px;
+            box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.05);
+            border: 0;
+            padding: 1.5rem;
+        }
+
+        .table thead th {
+            border-bottom-width: 2px;
+            color: #b5b5c3;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding-bottom: 1rem;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            color: #3f4254;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                Jay Mgmt
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-name">@Session["FullName"]</div>
+                <div class="user-role">@Session["Role"]</div>
+            </div>
+
+            <div class="menu">
+                <p class="menu-label">System</p>
+                <ul class="menu-list">
+                    <li><a href="/Admin/Dashboard" class="@(ViewBag.Title == "Dashboard" ? "is-active" : "")">Dashboard</a></li>
+                </ul>
+
+                <p class="menu-label">Management</p>
+                <ul class="menu-list">
+                    <li><a href="/Students/Index" class="@(ViewBag.Title == "Students" ? "is-active" : "")">Students</a></li>
+                </ul>
+                <p class="menu-label">Finance</p>
+                <ul class="menu-list">
+                    <li><a href="/Assessment/Index" class="@(ViewBag.Title == "Fee Assessment" ? "is-active" : "")">Fee Assessment</a></li>
+                    <li><a href="/Payments/Index" class="@(ViewBag.Title == "Payments" ? "is-active" : "")">Payments</a></li>
+                </ul>
+                <p class="menu-label">Reports</p>
+                <ul class="menu-list">
+                    <li><a href="/Reports/Ledger" class="@(ViewBag.Title == "Student Ledger" ? "is-active" : "")">Student Ledger</a></li>
+                </ul>
+
+                <p class="menu-label">Configuration</p>
+                <ul class="menu-list">
+                    <li><a href="/Admin/Courses" class="@(ViewBag.Title == "Course Management" ? "is-active" : "")">Courses</a></li>
+                    <li><a href="/Admin/FeeMatrix" class="@(ViewBag.Title == "Fee Matrix" ? "is-active" : "")">Fee Matrix</a></li>
+                    <li><a href="/Admin/Scholarships" class="@(ViewBag.Title == "Scholarships" ? "is-active" : "")">Scholarships</a></li>
+                    <li><a href="/Admin/Discounts" class="@(ViewBag.Title == "Discounts" ? "is-active" : "")">Discounts</a></li>
+                </ul>
+
+                <p class="menu-label">Account</p>
+                <ul class="menu-list">
+                    <li><a href="/Auth/Logout" style="color: #f1416c;">Logout</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main">
+            <!-- Top Navbar for Page Title -->
+            <header class="top-navbar">
+                <h1 class="page-title">@ViewBag.Title</h1>
+            </header>
+
+            <!-- Dynamic View Content -->
+            <div class="content-area">
+                @RenderBody()
+            </div>
+        </main>
+
+    </div>
+
+    <!-- jQuery for AJAX -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

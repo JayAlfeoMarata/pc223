@@ -1,0 +1,88 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+
+<!-- Top Metrics Row -->
+<div class="columns is-multiline mb-4">
+    <!-- Active Students -->
+    <div class="column is-3">
+        <div class="box" style="border-left: 4px solid #3699ff;">
+            <p class="has-text-grey is-size-7 has-text-weight-bold mb-1">TOTAL STUDENTS</p>
+            <h1 class="title is-3" id="lblTotalStudents" style="color: #181c32;">0</h1>
+        </div>
+    </div>
+
+    <!-- Total Revenue Assessed -->
+    <div class="column is-3">
+        <div class="box" style="border-left: 4px solid #8950fc;">
+            <p class="has-text-grey is-size-7 has-text-weight-bold mb-1">GROSS REVENUE</p>
+            <h1 class="title is-3" style="color: #181c32;">$<span id="lblAssessed">0.00</span></h1>
+        </div>
+    </div>
+
+    <!-- Cash Collected -->
+    <div class="column is-3">
+        <div class="box" style="border-left: 4px solid #1bc5bd;">
+            <p class="has-text-grey is-size-7 has-text-weight-bold mb-1">CASH COLLECTED</p>
+            <h1 class="title is-3 has-text-success">$<span id="lblPaid">0.00</span></h1>
+            <p class="is-size-7 mt-2 has-text-grey">
+                Collection Rate: <strong class="has-text-success"><span id="lblRate">0</span>%</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Outstanding Balance -->
+    <div class="column is-3">
+        <div class="box" style="border-left: 4px solid #f64e60;">
+            <p class="has-text-grey is-size-7 has-text-weight-bold mb-1">OUTSTANDING BALANCE</p>
+            <h1 class="title is-3 has-text-danger">$<span id="lblOutstanding">0.00</span></h1>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Widgets Row -->
+<div class="columns is-multiline">
+
+    <!-- Recent Payments -->
+    <div class="column is-8">
+        <div class="box h-100">
+            <p class="subtitle is-6 has-text-weight-bold mb-4" style="color: #181c32;">Recent Payments</p>
+            <table class="table is-fullwidth is-hoverable is-striped">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Student Name</th>
+                        <th class="has-text-right">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="tblRecentPayments">
+                    <tr><td colspan="3" class="has-text-centered has-text-grey">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Population by Course -->
+    <div class="column is-4">
+        <div class="box h-100">
+            <p class="subtitle is-6 has-text-weight-bold mb-4" style="color: #181c32;">Population by Course</p>
+            <table class="table is-fullwidth is-hoverable">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th class="has-text-right">Students</th>
+                    </tr>
+                </thead>
+                <tbody id="tblPopulation">
+                    <tr><td colspan="2" class="has-text-centered has-text-grey">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/adminDashboard.js"></script>
+}

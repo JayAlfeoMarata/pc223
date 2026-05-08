@@ -1,0 +1,116 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Fee Matrix";
+}
+
+<div class="box">
+    <div class="level is-mobile mb-5">
+        <div class="level-left">
+            <p class="subtitle is-5 has-text-weight-bold mb-0" style="color: #181c32;">Fee Configurations</p>
+        </div>
+        <div class="level-right">
+            <button class="button is-info is-small has-text-weight-semibold" id="btnAddNew" style="border-radius: 6px;">
+                + Add Fee Matrix
+            </button>
+        </div>
+    </div>
+
+    <table class="table is-fullwidth is-hoverable is-striped">
+        <thead>
+            <tr>
+                <th>School Year</th>
+                <th>Course</th>
+                <th class="has-text-right">Tuition/Unit</th>
+                <th class="has-text-right">Reg Fee</th>
+                <th class="has-text-right">Misc Fee</th>
+                <th class="has-text-right">Lab Fee</th>
+                <th class="has-text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="dataTableBody">
+            <!-- Populated by AJAX -->
+        </tbody>
+    </table>
+</div>
+
+<div class="modal" id="dataModal">
+    <div class="modal-background" style="background-color: rgba(0,0,0,0.4);"></div>
+    <div class="modal-card" style="border-radius: 8px; overflow: hidden; width: 600px;">
+        <header class="modal-card-head" style="background-color: #ffffff; border-bottom: 1px solid #ebedf2;">
+            <p class="modal-card-title has-text-weight-bold is-size-5" id="modalTitle" style="color: #181c32;">Add Fee Matrix</p>
+            <button class="delete" aria-label="close" id="btnCloseModalX"></button>
+        </header>
+        <section class="modal-card-body">
+
+            <div id="modalAlert" class="notification is-danger is-light is-hidden p-3 is-size-7"></div>
+            <input type="hidden" id="hdnId" value="0" />
+
+            <div class="columns is-multiline">
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">School Year</label>
+                        <div class="control">
+                            <input class="input" type="text" id="txtSchoolYear" placeholder="e.g. 2024-2025">
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Course</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="ddlCourse">
+                                    <option value="">-- Select Course --</option>
+                                    <!-- Populated by AJAX -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Tuition per Unit</label>
+                        <div class="control">
+                            <input class="input" type="number" step="0.01" min="0" id="txtTuition" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Registration Fee</label>
+                        <div class="control">
+                            <input class="input" type="number" step="0.01" min="0" id="txtReg" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Miscellaneous Fee</label>
+                        <div class="control">
+                            <input class="input" type="number" step="0.01" min="0" id="txtMisc" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Laboratory Fee</label>
+                        <div class="control">
+                            <input class="input" type="number" step="0.01" min="0" id="txtLab" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <footer class="modal-card-foot" style="background-color: #f9f9f9; border-top: 1px solid #ebedf2; justify-content: flex-end;">
+            <button class="button is-small" id="btnCloseModal">Cancel</button>
+            <button class="button is-info is-small has-text-weight-semibold" id="btnSave">Save Matrix</button>
+        </footer>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/feeMatrix.js"></script>
+}

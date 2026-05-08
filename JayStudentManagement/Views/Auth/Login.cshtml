@@ -1,0 +1,73 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Login - JayStudentManagement</title>
+    <!-- Bulma CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        /* Minimalist centering */
+        body, html {
+            height: 100%;
+            background-color: #f4f6f8;
+        }
+
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="box login-card shadow-sm">
+            <h1 class="title is-4 has-text-centered">Jay Student Mgmt</h1>
+            <p class="subtitle is-6 has-text-centered mb-5">Please sign in to continue</p>
+
+            <!-- Inline UI Alert Box (Hidden by default) -->
+            <div id="loginAlert" class="notification is-danger is-light is-hidden"></div>
+
+            <!-- Plain HTML Form -->
+            <form id="frmLogin">
+                <div class="field">
+                    <label class="label">Username</label>
+                    <div class="control">
+                        <input class="input" type="text" id="txtUsername" placeholder="e.g. admin" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label">Password</label>
+                    <div class="control">
+                        <input class="input" type="password" id="txtPassword" placeholder="******" required>
+                    </div>
+                </div>
+
+                <div class="field mt-5">
+                    <div class="control">
+                        <button type="submit" id="btnLogin" class="button is-link is-fullwidth">Login</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- jQuery for AJAX -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS File -->
+    <script src="~/Scripts/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Fee Assessment";
+}
+
+<div class="box mb-5">
+    <div class="level">
+        <div class="level-left">
+            <div class="field has-addons">
+                <div class="control">
+                    <span class="select">
+                        <select id="ddlStudent" style="min-width: 300px;">
+                            <option value="">-- Select Student to Assess --</option>
+                        </select>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="level-right">
+            <span class="tag is-info is-light is-medium" id="lblSchoolYear">SY: ---</span>
+        </div>
+    </div>
+    <div id="uiAlert" class="notification is-danger is-light is-hidden p-3 is-size-7"></div>
+    <div id="uiSuccess" class="notification is-success is-light is-hidden p-3 is-size-7"></div>
+</div>
+
+<!-- Assessment Engine UI (Hidden until student selected) -->
+<div class="columns is-hidden" id="assessmentPanel">
+
+    <!-- Left Column: Line Items -->
+    <div class="column is-6">
+        <div class="box" style="height: 100%;">
+            <p class="has-text-weight-bold mb-4" style="color: #181c32; border-bottom: 1px solid #eee; padding-bottom: 10px;">FEE BREAKDOWN</p>
+
+            <table class="table is-fullwidth is-narrow mb-5">
+                <tbody>
+                    <tr>
+                        <td>Enrolled Units</td>
+                        <td class="has-text-right"><strong id="lblUnits">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Tuition per Unit</td>
+                        <td class="has-text-right" id="lblTuitUnit">0.00</td>
+                    </tr>
+                    <tr class="has-background-light">
+                        <td><strong>Total Tuition</strong></td>
+                        <td class="has-text-right"><strong id="lblTotalTuit">0.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Registration Fee</td>
+                        <td class="has-text-right" id="lblReg">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Miscellaneous Fee</td>
+                        <td class="has-text-right" id="lblMisc">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Laboratory Fee</td>
+                        <td class="has-text-right" id="lblLab">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="field">
+                <label class="label is-small has-text-grey">Apply Additional Discount</label>
+                <div class="control">
+                    <div class="select is-small is-fullwidth">
+                        <select id="ddlDiscount">
+                            <option value="0">-- No Additional Discount --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Totals & Save -->
+    <div class="column is-6">
+        <div class="box" style="height: 100%; display: flex; flex-direction: column;">
+            <p class="has-text-weight-bold mb-4" style="color: #181c32; border-bottom: 1px solid #eee; padding-bottom: 10px;">COMPUTATION SUMMARY</p>
+
+            <div class="level is-mobile mb-2">
+                <div class="level-left">Gross Total</div>
+                <div class="level-right has-text-weight-bold" id="lblGross">0.00</div>
+            </div>
+            <div class="level is-mobile mb-2 has-text-danger">
+                <div class="level-left">Scholarship (<span id="lblSchPct">0</span>%)</div>
+                <div class="level-right">-<span id="lblSchDed">0.00</span></div>
+            </div>
+            <div class="level is-mobile mb-4 has-text-danger">
+                <div class="level-left">Other Discount</div>
+                <div class="level-right">-<span id="lblDiscDed">0.00</span></div>
+            </div>
+
+            <div class="level is-mobile mb-5 p-3 has-background-info-light" style="border-radius: 6px;">
+                <div class="level-left"><strong class="is-size-5 has-text-info-dark">NET TOTAL</strong></div>
+                <div class="level-right"><strong class="is-size-4 has-text-info-dark" id="lblNet">0.00</strong></div>
+            </div>
+
+            <!-- Auto-Calculated Terms -->
+            <p class="is-size-7 has-text-grey has-text-weight-bold mb-2">TARGET PAYMENT TERMS</p>
+            <div class="columns is-mobile is-multiline is-size-7 mb-4">
+                <div class="column is-6 py-1">Prelim (53%): <strong id="termP">0.00</strong></div>
+                <div class="column is-6 py-1">Midterm (64%): <strong id="termM">0.00</strong></div>
+                <div class="column is-6 py-1">Semi-Final (75%): <strong id="termS">0.00</strong></div>
+                <div class="column is-6 py-1">Final (100%): <strong id="termF">0.00</strong></div>
+            </div>
+
+            <div class="mt-auto">
+                <button class="button is-info is-fullwidth has-text-weight-bold" id="btnSave">Confirm & Save Assessment</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/assessment.js"></script>
+}

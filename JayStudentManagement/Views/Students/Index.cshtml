@@ -1,0 +1,136 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Students";
+}
+
+<div class="box">
+    <div class="level is-mobile mb-5">
+        <div class="level-left">
+            <p class="subtitle is-5 has-text-weight-bold mb-0" style="color: #181c32;">Student Masterlist</p>
+        </div>
+        <div class="level-right">
+            <button class="button is-info is-small has-text-weight-semibold" id="btnAddNew" style="border-radius: 6px;">
+                + Register Student
+            </button>
+        </div>
+    </div>
+
+    <table class="table is-fullwidth is-hoverable is-striped">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Full Name</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>SY</th>
+                <th>Units</th>
+                <th>Scholarship</th>
+                <th class="has-text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="dataTableBody">
+            <!-- Populated by AJAX -->
+        </tbody>
+    </table>
+</div>
+
+<div class="modal" id="dataModal">
+    <div class="modal-background" style="background-color: rgba(0,0,0,0.4);"></div>
+    <div class="modal-card" style="border-radius: 8px; overflow: hidden; width: 650px;">
+        <header class="modal-card-head" style="background-color: #ffffff; border-bottom: 1px solid #ebedf2;">
+            <p class="modal-card-title has-text-weight-bold is-size-5" style="color: #181c32;">Register Student</p>
+            <button class="delete" aria-label="close" id="btnCloseModalX"></button>
+        </header>
+        <section class="modal-card-body">
+            <input type="hidden" id="hdnIsEdit" value="0" />
+            <div id="modalAlert" class="notification is-danger is-light is-hidden p-3 is-size-7"></div>
+
+            <div id="modalAlert" class="notification is-danger is-light is-hidden p-3 is-size-7"></div>
+
+            <div class="columns is-multiline">
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Student ID</label>
+                        <div class="control">
+                            <input class="input" type="text" id="txtStudentId" placeholder="e.g. 2024-001">
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Full Name</label>
+                        <div class="control">
+                            <input class="input" type="text" id="txtFullName" placeholder="Last Name, First Name">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Course</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="ddlCourse">
+                                    <option value="">-- Select Course --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Year Level</label>
+                        <div class="control">
+                            <input class="input" type="number" min="1" max="5" id="txtYearLevel" placeholder="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column is-4">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">School Year</label>
+                        <div class="control">
+                            <input class="input" type="text" id="txtSchoolYear" placeholder="2024-2025">
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Enrolled Units</label>
+                        <div class="control">
+                            <input class="input" type="number" min="1" id="txtUnits" placeholder="e.g. 21">
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="field">
+                        <label class="label is-small has-text-grey">Scholarship (Optional)</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="ddlScholarship">
+                                    <option value="0">-- None --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <article class="message is-warning is-small mt-3">
+                <div class="message-body py-2">
+                    <strong>Note:</strong> Registering a student will automatically create their login account.
+                    Their initial Password will be the same as their Student ID.
+                </div>
+            </article>
+
+        </section>
+        <footer class="modal-card-foot" style="background-color: #f9f9f9; border-top: 1px solid #ebedf2; justify-content: flex-end;">
+            <button class="button is-small" id="btnCloseModal">Cancel</button>
+            <button class="button is-info is-small has-text-weight-semibold" id="btnSave">Register</button>
+        </footer>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/students.js"></script>
+}
